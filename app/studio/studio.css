@@ -1,0 +1,141 @@
+/* Lana — demo "studio" overlay. Injected on top of the live app to compose a
+   winner-style demo frame at 1920x1080: a hero phone, a moving tap-cursor, a
+   reserved facecam spot, a brand bug, sparse lower-third captions, and full-frame
+   title cards. All personality stays in the app; this layer is calm and quiet. */
+
+:root{
+  --ls-cream:#F5F0EB; --ls-gold:#F2B705; --ls-gold-deep:#D99E04;
+  --ls-ink:#23291F; --ls-ink2:#5E6356; --ls-ink3:#8C9082;
+  --ls-sky:#3E8FAE; --ls-stage:#E9E2D6;
+}
+
+/* The stage becomes our 1920x1080 canvas; nudge the hero phone left of centre
+   so the facecam + brand have room on the right. */
+html,body{width:1920px;height:1080px;overflow:hidden}
+.stage{
+  background:
+    radial-gradient(1200px 760px at 38% -6%, #F3ECDE 0%, #E9E2D6 58%),
+    #E9E2D6 !important;
+  justify-content:flex-start !important;
+}
+.app-phone{
+  transform: translateX(330px) scale(1.075);
+  transform-origin:center center;
+  transition: transform .6s cubic-bezier(.22,.61,.36,1);
+}
+/* a calmer drop for the hero phone on the big stage */
+.app-phone.phone{ box-shadow:0 50px 90px rgba(35,41,31,.20) !important; }
+
+/* freeze the gentle home float during capture so nothing drifts under titles */
+.s-home .disc{ animation:none !important; }
+
+#ls{position:fixed;inset:0;z-index:99999;pointer-events:none;
+  font-family:Poppins,system-ui,sans-serif;color:var(--ls-ink)}
+#ls *{box-sizing:border-box}
+
+/* invisible compositor heartbeat — keeps the screencast emitting frames even
+   while the scene is visually static (a sub-pixel, ~1% opacity corner dot). */
+#ls .ls-beat{position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;background:#000;
+  animation:lsBeat 1s linear infinite}
+@keyframes lsBeat{from{transform:translateY(0)}to{transform:translateY(.03px)}}
+
+/* ---------------- brand bug (top-left) ---------------- */
+#ls .ls-bug{position:absolute;left:64px;top:54px;display:flex;align-items:center;gap:14px;
+  opacity:0;transition:opacity .5s ease}
+#ls .ls-bug.on{opacity:1}
+#ls .ls-bug img{width:54px;height:54px;border-radius:50%;
+  box-shadow:0 8px 20px rgba(217,158,4,.30)}
+#ls .ls-bug .wm{font-family:Fredoka;font-weight:600;font-size:34px;letter-spacing:-.5px;color:var(--ls-ink);line-height:1}
+#ls .ls-bug .wm small{display:block;font-family:Poppins;font-weight:500;font-size:13.5px;color:var(--ls-ink2);letter-spacing:.2px;margin-top:2px}
+
+/* ---------------- chapter chip (under brand) ---------------- */
+#ls .ls-chap{position:absolute;left:66px;top:138px;display:inline-flex;align-items:center;gap:9px;
+  background:#fff;border-radius:999px;padding:9px 17px 9px 14px;
+  box-shadow:0 8px 20px rgba(35,41,31,.10);
+  font-weight:700;font-size:16px;color:var(--ls-ink);
+  opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+#ls .ls-chap.on{opacity:1;transform:translateY(0)}
+#ls .ls-chap .dot{width:10px;height:10px;border-radius:50%;background:var(--ls-gold)}
+#ls .ls-chap.sky .dot{background:var(--ls-sky)}
+
+/* ---------------- facecam reserved spot (bottom-right) ---------------- */
+#ls .ls-cam{position:absolute;right:70px;bottom:70px;width:384px;height:288px;border-radius:24px;
+  background:linear-gradient(160deg,#F1EADB 0%,#E7DFCF 100%);
+  border:2px dashed #CBBfa8;
+  box-shadow:0 24px 50px rgba(35,41,31,.16);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  opacity:0;transform:translateY(10px) scale(.98);transition:opacity .5s ease,transform .5s ease}
+#ls .ls-cam.on{opacity:1;transform:translateY(0) scale(1)}
+#ls .ls-cam .glyph{width:74px;height:74px;border-radius:50%;background:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:34px;
+  box-shadow:0 8px 18px rgba(35,41,31,.10)}
+#ls .ls-cam .lbl{font-weight:600;font-size:15px;color:var(--ls-ink3);letter-spacing:.3px}
+#ls .ls-cam .sub{font-size:12.5px;color:var(--ls-ink3);opacity:.8;margin-top:-4px}
+
+/* ---------------- moving cursor + tap ---------------- */
+#ls .ls-cur{position:absolute;left:0;top:0;width:46px;height:46px;
+  transform:translate(-100px,-100px);
+  transition:transform .62s cubic-bezier(.45,.05,.25,1);
+  will-change:transform;opacity:0}
+#ls .ls-cur.on{opacity:1}
+#ls .ls-cur .ring{position:absolute;inset:0;border-radius:50%;
+  background:rgba(35,41,31,.16);border:2px solid rgba(35,41,31,.34);
+  box-shadow:0 4px 12px rgba(35,41,31,.18)}
+#ls .ls-cur .dot{position:absolute;left:50%;top:50%;width:11px;height:11px;border-radius:50%;
+  background:var(--ls-ink);transform:translate(-50%,-50%)}
+#ls .ls-cur.press .ring{animation:lsPress .42s ease}
+@keyframes lsPress{0%{transform:scale(1)}40%{transform:scale(.7)}100%{transform:scale(1)}}
+/* tap ripple */
+#ls .ls-ripple{position:absolute;width:30px;height:30px;border-radius:50%;
+  border:2px solid var(--ls-gold);transform:translate(-50%,-50%) scale(.4);opacity:0}
+#ls .ls-ripple.go{animation:lsRipple .56s ease-out}
+@keyframes lsRipple{0%{opacity:.9;transform:translate(-50%,-50%) scale(.4)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(3.1)}}
+
+/* ---------------- lower-third caption (sparse) ---------------- */
+#ls .ls-cap{position:absolute;left:64px;bottom:96px;max-width:560px;
+  opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+#ls .ls-cap.on{opacity:1;transform:translateY(0)}
+#ls .ls-cap .pill{display:inline-block;background:var(--ls-ink);color:#fff;
+  font-weight:600;font-size:21px;line-height:1.32;padding:13px 22px;border-radius:16px;
+  box-shadow:0 14px 30px rgba(35,41,31,.22)}
+#ls .ls-cap .pill b{color:var(--ls-gold)}
+#ls .ls-cap .pill .sky{color:#8fd0e8}
+
+/* ---------------- full-frame title cards ---------------- */
+#ls .ls-card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(1100px 720px at 50% 34%, #FBF4E6 0%, #EFE7D7 60%, #E9E2D6 100%);
+  opacity:0;transition:opacity .6s ease;pointer-events:none}
+#ls .ls-card.on{opacity:1}
+#ls .ls-card .inner{text-align:center;max-width:1180px;padding:0 80px;
+  transform:translateY(14px);transition:transform .7s cubic-bezier(.22,.61,.36,1)}
+#ls .ls-card.on .inner{transform:translateY(0)}
+#ls .ls-card .disc{width:150px;height:150px;border-radius:50%;margin:0 auto 22px;
+  box-shadow:0 22px 44px rgba(217,158,4,.30)}
+#ls .ls-card .wm{font-family:Fredoka;font-weight:600;font-size:104px;line-height:.98;
+  letter-spacing:-1.5px;color:var(--ls-ink);margin:0}
+#ls .ls-card .kick{font-family:Fredoka;font-weight:600;font-size:30px;color:var(--ls-gold-deep);
+  letter-spacing:.5px;margin:0 0 14px}
+#ls .ls-card h1{font-family:Fredoka;font-weight:600;font-size:72px;line-height:1.06;
+  letter-spacing:-1px;color:var(--ls-ink);margin:0}
+#ls .ls-card h1 .g{color:var(--ls-gold-deep)}
+#ls .ls-card h1 .sky{color:var(--ls-sky)}
+#ls .ls-card .tag{font-family:Poppins;font-weight:500;font-size:30px;color:var(--ls-ink2);margin:22px 0 0}
+#ls .ls-card .sub{font-family:Poppins;font-weight:500;font-size:22px;color:var(--ls-ink3);margin:30px 0 0}
+#ls .ls-card .stat{font-family:Fredoka;font-weight:600;font-size:128px;color:var(--ls-gold-deep);line-height:1;margin:0}
+#ls .ls-card .row{display:flex;gap:16px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+#ls .ls-card .chip{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;
+  padding:13px 22px;font-weight:600;font-size:21px;color:var(--ls-ink2);
+  box-shadow:0 10px 24px rgba(35,41,31,.10)}
+#ls .ls-card .chip .d{width:11px;height:11px;border-radius:50%}
+#ls .ls-card .ev{font-family:Poppins;font-weight:600;font-size:19px;color:var(--ls-ink3);margin-top:40px;letter-spacing:.3px}
+
+/* before/after split used near the end */
+#ls .ls-card .ba{display:flex;gap:30px;justify-content:center;margin-top:30px}
+#ls .ls-card .ba .col{background:#fff;border-radius:24px;padding:30px 34px;min-width:380px;
+  box-shadow:0 16px 36px rgba(35,41,31,.12);text-align:left}
+#ls .ls-card .ba .col h3{font-family:Fredoka;font-weight:600;font-size:26px;margin:0 0 14px;color:var(--ls-ink3)}
+#ls .ls-card .ba .col.aft h3{color:var(--ls-gold-deep)}
+#ls .ls-card .ba .col p{font-size:21px;line-height:1.5;margin:7px 0;color:var(--ls-ink2);display:flex;gap:10px;align-items:flex-start}
+#ls .ls-card .ba .col.aft p{color:var(--ls-ink)}

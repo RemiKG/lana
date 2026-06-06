@@ -1,0 +1,98 @@
+/* Lana — shared UI components: authentic WhatsApp chat, phone frame, receipts.
+   Ported from the design package (_tooling/components.css). These are load-bearing
+   for fidelity — keep the WhatsApp chat geometry exactly as designed. */
+
+/* ---------- phone frame ---------- */
+.phone{width:390px;background:#000;border-radius:54px;padding:11px;box-shadow:0 40px 80px rgba(35,41,31,.22);position:relative}
+.phone .screen{width:100%;border-radius:44px;overflow:hidden;background:#EFEAE2;position:relative}
+.phone .island{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:118px;height:33px;background:#000;border-radius:20px;z-index:40}
+.statusbar{height:54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px 8px;font-family:Poppins;font-weight:600;font-size:15px;color:#0d1411;flex:0 0 auto}
+.statusbar .right{display:flex;align-items:center;gap:7px}
+.statusbar svg{display:block}
+
+/* ---------- WhatsApp chat ---------- */
+.wa{font-family:Poppins;background:#EFEAE2;position:relative}
+.wa-head{background:#F7F8FA;display:flex;align-items:center;gap:11px;padding:8px 14px 9px;border-bottom:1px solid #E2E1DC;flex:0 0 auto}
+.wa-head .chev{color:#008069;font-size:26px;font-weight:700;line-height:1;margin-right:-2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wa-head .av{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:0 0 auto;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.wa-head .av img,.wa-head .av svg{width:100%;height:100%;display:block}
+.wa-head .who{flex:1;min-width:0}
+.wa-head .who .nm{font-weight:700;font-size:16.5px;color:#111B21;line-height:1.15;display:flex;align-items:center;gap:6px}
+.wa-head .who .st{font-size:12.5px;color:#667781;line-height:1.2;transition:color .2s}
+.wa-head .who .st.typing{color:#008069}
+.wa-head .ic{color:#54656F;display:flex;gap:20px;align-items:center}
+.verify{width:16px;height:16px;display:inline-block;vertical-align:middle}
+
+.wa-body{padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;
+  background-color:#EFEAE2;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'><g fill='none' stroke='%23D9D2C5' stroke-width='1.1' opacity='0.5' stroke-linecap='round'><path d='M14 20c4-5 9-5 12 0'/><circle cx='66' cy='16' r='4'/><path d='M60 54l5-5 5 5'/><path d='M22 64h10M27 59v10'/><circle cx='74' cy='74' r='3'/><path d='M12 44c3 2 7 2 10 0'/></g></svg>");
+  background-size:118px}
+.daychip{align-self:center;background:#FFF7E0;color:#7d7a66;font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:9px;box-shadow:0 1px 1px rgba(0,0,0,.05);margin:2px 0 4px}
+.enc{align-self:center;background:#FCF4CB;color:#8a7f57;font-size:11px;line-height:1.45;text-align:center;max-width:300px;padding:7px 12px;border-radius:9px;margin-bottom:2px}
+
+.msg{display:flex;max-width:86%}
+.msg.in{align-self:flex-start}
+.msg.out{align-self:flex-end}
+.bubble{position:relative;padding:7px 10px 8px;border-radius:11px;font-size:15px;line-height:1.42;color:#111B21;box-shadow:0 1px .5px rgba(11,20,26,.13);white-space:pre-wrap}
+.msg.in .bubble{background:#FFFFFF;border-top-left-radius:3px}
+.msg.out .bubble{background:#D9FDD3;border-top-right-radius:3px}
+.bubble .tail{position:absolute;top:0;width:9px;height:13px}
+.msg.in .bubble .tail{left:-8px}
+.msg.out .bubble .tail{right:-8px}
+.meta{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:2px;font-size:11px;color:#667781}
+.msg.out .meta{margin-right:-1px}
+.tick{color:#53BDEB;font-size:14px;letter-spacing:-3px;transition:color .25s}
+.tick.sent{color:#9aa3a0}
+.b-strong{font-weight:700}
+.b-amt{font-family:Fredoka;font-weight:600}
+
+/* typing indicator bubble */
+.typing-dots{display:flex;gap:4px;padding:4px 2px}
+.typing-dots i{width:7px;height:7px;border-radius:50%;background:#9aa3a0;display:block;animation:wa-typing 1.2s infinite ease-in-out}
+.typing-dots i:nth-child(2){animation-delay:.18s}
+.typing-dots i:nth-child(3){animation-delay:.36s}
+@keyframes wa-typing{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+
+/* interactive reply buttons (WhatsApp: <=3, attached card, centered link-blue) */
+.ibtns{display:flex;flex-direction:column;background:#FFFFFF;border-radius:11px;margin-top:1px;overflow:hidden;box-shadow:0 1px .5px rgba(11,20,26,.13);max-width:86%;align-self:flex-start}
+.ibtns.full{width:86%}
+.ibtn{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;color:#00A5F4;font-weight:600;font-size:15px;border-top:1px solid #EFF1F2;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s}
+.ibtn:first-child{border-top:none}
+.ibtn:active{background:#F3FAFE}
+.ibtn .gi{font-size:16px}
+.listbtn{color:#00A5F4}
+
+/* composer */
+.wa-foot{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#EFEAE2;flex:0 0 auto}
+.wa-foot .inp{flex:1;background:#fff;border-radius:22px;padding:11px 14px;color:#8794a1;font-size:14.5px;display:flex;align-items:center;gap:9px;box-shadow:0 1px .5px rgba(11,20,26,.1)}
+.wa-foot .inp input{flex:1;border:none;outline:none;background:transparent;font-family:Poppins;font-size:14.5px;color:#111B21;padding:0}
+.wa-foot .inp input::placeholder{color:#8794a1}
+.wa-foot .mic{width:46px;height:46px;border-radius:50%;background:#008069;display:flex;align-items:center;justify-content:center;flex:0 0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s}
+.wa-foot .mic:active{transform:scale(.92)}
+
+/* on-chain receipt mini-card inside a bubble */
+.receipt{background:#F7FBF4;border:1px solid #E4EFDD;border-radius:10px;padding:9px 11px;margin-top:7px}
+.receipt .row{display:flex;align-items:center;gap:9px}
+.receipt .rk{width:32px;height:32px;border-radius:8px;background:#E4F5DC;display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 auto}
+.receipt .rt{font-size:12.5px;color:#5a6a52;line-height:1.32}
+.receipt .rt b{color:#2f6b2a;font-size:13px}
+.receipt .act{margin-top:8px;padding-top:8px;border-top:1px solid #E4EFDD;text-align:center;color:#027EB5;font-weight:600;font-size:12.5px;cursor:pointer}
+
+/* split rows + oxxo (Carmen) */
+.ddsplit{margin-top:8px;display:flex;flex-direction:column;gap:7px}
+.ddrow{display:flex;align-items:center;gap:10px;background:#F4F1EA;border-radius:10px;padding:9px 11px}
+.ddrow.dd{background:var(--sky-wash)}
+.ddrow .ic{width:30px;height:30px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;flex:0 0 auto}
+.ddrow b{font-size:13.5px;color:#23291F}
+.ddrow .sub{font-size:11.5px;color:#6b7064}
+.ddrow.dd b{color:#2c6f8a}
+.ddrow.dd .sub{color:#4f8aa3}
+.codechip{margin:8px 0;background:#FFF7E0;border:1px dashed #E7C766;border-radius:10px;padding:10px;text-align:center;font-family:Fredoka;font-weight:600;font-size:20px;letter-spacing:2px;color:#7a5d10}
+.oxxo{display:inline-flex;align-items:center;gap:6px;background:#E4002B;color:#fff;font-weight:800;font-size:11px;padding:2px 7px;border-radius:5px;font-family:Poppins;letter-spacing:.5px}
+
+/* balance mini-card (digital dollars) shown in chat */
+.balcard{background:#fff;border-radius:12px;padding:12px 13px;margin-top:6px;box-shadow:0 1px .5px rgba(11,20,26,.13);min-width:210px}
+
+/* sticker message in chat */
+.sticker-msg{align-self:flex-start;width:124px;height:124px;margin-top:2px}
+.sticker-msg img{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.12))}

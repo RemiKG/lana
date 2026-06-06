@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lana — submission art</title>
+<link rel="stylesheet" href="../styles/brand.css">
+<link rel="stylesheet" href="../styles/components.css">
+<style>
+  body{margin:0;background:#fff;font-family:Poppins,sans-serif;color:var(--ink)}
+  .slide{position:relative;overflow:hidden;margin:0 auto;display:flex}
+  .cream{background:radial-gradient(1200px 760px at 50% 24%,#FBF4E6 0%,#F1E9DA 55%,#ECE3D4 100%)}
+  /* ---- shared brand bits ---- */
+  .disc{border-radius:50%;box-shadow:0 22px 48px rgba(217,158,4,.30);display:block}
+  .wm{font-family:Fredoka;font-weight:600;color:var(--ink);letter-spacing:-1.5px;line-height:.95}
+  .tag{font-family:Poppins;font-weight:500;color:var(--ink-2)}
+  .kick{font-family:Fredoka;font-weight:600;color:var(--gold-deep)}
+  .evchip{display:inline-flex;align-items:center;gap:9px;background:#fff;border-radius:999px;font-weight:600;color:var(--ink-2);box-shadow:0 8px 20px rgba(35,41,31,.10)}
+  .evchip .d{width:10px;height:10px;border-radius:50%}
+
+  /* circular-clipped sheep badge (the avatar PNG already IS a gold badge) */
+  .badgewrap{position:relative}
+  .disc-c{border-radius:50%;overflow:hidden;box-shadow:0 24px 54px rgba(217,158,4,.32)}
+  .disc-c img{width:100%;height:100%;display:block}
+  .bub{position:absolute;border-radius:50% 50% 50% 8px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(35,41,31,.16)}
+
+  /* ===== LOGO 480 ===== */
+  #logo{width:480px;height:480px;flex-direction:column;align-items:center;justify-content:center;gap:0}
+  #logo .badgewrap{width:300px;height:300px}
+  #logo .disc-c{width:300px;height:300px}
+  #logo .bub{right:0;bottom:14px;width:80px;height:80px;font-size:38px}
+  #logo .wm{font-size:98px;margin-top:26px}
+
+  /* ===== COVER 1600x900 (devpost + video thumbnail) ===== */
+  #cover{width:1600px;height:900px;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  #cover .badgewrap{width:224px;height:224px;margin-bottom:26px}
+  #cover .disc-c{width:224px;height:224px}
+  #cover .bub{right:-6px;bottom:4px;width:70px;height:70px;font-size:32px}
+  #cover .wm{font-size:150px}
+  #cover .tag{font-size:42px;margin-top:18px;font-weight:600;color:var(--ink)}
+  #cover .sub{font-size:25px;color:var(--ink-2);margin-top:18px;max-width:1040px;line-height:1.5;font-weight:500}
+  #cover .sub b{color:var(--ink)}
+  #cover .evchip{margin-top:40px;font-size:21px;padding:13px 24px}
+
+  /* ===== generic 16:9 content slide ===== */
+  .s169{width:1600px;height:900px}
+  .pane{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 70px}
+  .pane h2{font-family:Fredoka;font-weight:600;font-size:62px;line-height:1.05;letter-spacing:-1px;margin:0 0 22px}
+  .pane h2 .g{color:var(--gold-deep)} .pane h2 .sky{color:var(--sky-deep)}
+  .pane p{font-size:27px;line-height:1.5;color:var(--ink-2);margin:0;font-weight:500;max-width:560px}
+  .pane .lead{font-family:Fredoka;font-weight:600;color:var(--gold-deep);font-size:24px;letter-spacing:.4px;margin-bottom:14px}
+  .stage169{flex:0 0 640px;display:flex;align-items:center;justify-content:center}
+
+  /* phone (reuse components .phone) scaled for slides */
+  .miniphone{transform:scale(.92);transform-origin:center}
+
+  /* faux WhatsApp thread */
+  .wt{width:390px}
+  .wt .screen{height:720px}
+  .wt .sb{height:46px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px 8px;font-family:Poppins;font-weight:600;font-size:15px;color:#0d1411}
+  .wt .wa-body{height:100%;}
+  .wt .av{background:var(--gold);display:flex;align-items:center;justify-content:center}
+  .wt .av img{width:34px;height:34px}
+
+  /* flow diagram */
+  #flow .fd{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:nowrap}
+  .fnode{display:flex;flex-direction:column;align-items:center;gap:12px;width:200px;text-align:center}
+  .fnode .ic{width:108px;height:108px;border-radius:30px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:50px;box-shadow:0 14px 32px rgba(35,41,31,.12)}
+  .fnode.gold .ic{background:var(--gold)}
+  .fnode.sky .ic{background:var(--sky-wash)}
+  .fnode b{font-size:21px;color:var(--ink)}
+  .fnode span{font-size:16px;color:var(--ink-3)}
+  .farrow{font-size:42px;color:var(--gold-deep);margin:0 -6px 34px}
+
+  /* before/after value slide */
+  .ba{display:flex;gap:34px}
+  .ba .col{background:#fff;border-radius:26px;padding:34px 38px;min-width:430px;box-shadow:0 18px 40px rgba(35,41,31,.12)}
+  .ba .col h3{font-family:Fredoka;font-weight:600;font-size:30px;margin:0 0 18px;color:var(--ink-3)}
+  .ba .col.aft h3{color:var(--gold-deep)}
+  .ba .col p{font-size:24px;line-height:1.6;margin:8px 0;color:var(--ink-2);display:flex;gap:12px}
+  .ba .col.aft p{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<!-- ===================== LOGO 480 ===================== -->
+<div class="slide cream" id="logo" data-shot="logo">
+  <div class="badgewrap"><div class="disc-c"><img src="../assets/mascot/lana-avatar-512.png" alt=""></div><div class="bub">💬</div></div>
+  <div class="wm">Lana</div>
+</div>
+
+<!-- ===================== COVER / VIDEO THUMB ===================== -->
+<div class="slide cream" id="cover" data-shot="cover">
+  <div class="badgewrap"><div class="disc-c"><img src="../assets/mascot/lana-avatar-512.png" alt=""></div><div class="bub">💬</div></div>
+  <div class="wm">Lana</div>
+  <div class="tag">Your money, in a message.</div>
+  <div class="sub">Send money to your family over <b>WhatsApp</b>. It arrives in seconds and is kept in <b>digital dollars</b> that hold their value.</div>
+  <div class="evchip"><span class="d" style="background:var(--gold)"></span>ETH Mexico 2026 · AI × Blockchain with Bitso</div>
+</div>
+
+<!-- ===================== GALLERY: CHAT ===================== -->
+<div class="slide cream s169" id="chat" data-shot="chat">
+  <div class="pane">
+    <div class="lead">THIS EASY</div>
+    <h2>Send it like<br>a <span class="g">message</span>.</h2>
+    <p>You text Lana in plain language. She confirms, charges a $9 fee, and your family gets the money in seconds.</p>
+  </div>
+  <div class="stage169">
+    <div class="phone miniphone wt">
+      <div class="island"></div>
+      <div class="screen">
+        <div class="sb"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="wa-head">
+          <span class="av"><img src="../assets/mascot/lana-avatar-512.png"></span>
+          <span class="who"><span class="nm">Lana ✓</span><span class="st">online</span></span>
+        </div>
+        <div class="wa-body">
+          <div class="daychip">TODAY</div>
+          <div class="msg out"><div class="bubble">Lana, send 2,000 to my mom 🙏<div class="meta">9:38 <span class="tick">✓✓</span></div></div></div>
+          <div class="msg in"><div class="bubble">Of course, Rosa 🐑 Going to <b class="b-strong">Doña Carmen</b>.<br><br><b class="b-strong">You send</b>  $2,000 MXN<br><b class="b-strong">Fee</b>  $9 MXN<br><b class="b-strong">Arrives in</b>  ~10 seconds<div class="meta" style="color:#9aa3a0">9:38</div></div></div>
+          <div class="ibtns full"><div class="ibtn">✅ Confirm & pay</div><div class="ibtn">✏️ Change amount</div></div>
+          <div class="msg in"><div class="bubble">Done, Rosa! 🎉 Your mom already has her money.
+            <div class="receipt"><div class="row"><div class="rk">✅</div><div class="rt"><b>$2,000 MXN delivered</b><br>to Doña Carmen · in 9 seconds</div></div></div>
+          <div class="meta" style="color:#9aa3a0">9:39</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== GALLERY: FLOW ===================== -->
+<div class="slide cream s169" id="flow" data-shot="flow" style="flex-direction:column;align-items:center;justify-content:center">
+  <div class="lead" style="font-size:26px;margin-bottom:8px">HOW IT WORKS</div>
+  <h2 style="font-family:Fredoka;font-weight:600;font-size:52px;letter-spacing:-1px;margin:0 0 50px;color:var(--ink)">One message. No app, no wallet, no jargon.</h2>
+  <div class="fd">
+    <div class="fnode"><div class="ic">💬</div><b>WhatsApp</b><span>you text in plain language</span></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="ic" style="background:transparent;box-shadow:none"><div class="disc-c" style="width:108px;height:108px"><img src="../assets/mascot/lana-avatar-512.png"></div></div><b>Lana (AI)</b><span>understands & confirms</span></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="ic">⚡</div><b>Rails + L2</b><span>Bitso · dollars</span></div>
+    <div class="farrow">→</div>
+    <div class="fnode sky"><div class="ic">🛡️</div><b>Your family</b><span>dollars or OXXO 🏪</span></div>
+  </div>
+</div>
+
+<!-- ===================== GALLERY: VALUE (before/after) ===================== -->
+<div class="slide cream s169" id="value" data-shot="value" style="flex-direction:column;align-items:center;justify-content:center">
+  <div class="lead" style="font-size:26px;margin-bottom:26px">FROM THIS… TO THIS</div>
+  <div class="ba">
+    <div class="col"><h3>Before</h3>
+      <p>🏦 Lines and paperwork</p><p>💸 High fees</p><p>⏳ Days of waiting</p><p>📉 The peso loses value</p></div>
+    <div class="col aft"><h3>With Lana</h3>
+      <p>💬 One WhatsApp message</p><p>⚡ Arrives in seconds</p><p>🛡️ Dollars that beat inflation</p><p>🐑 No app, no wallet, no jargon</p></div>
+  </div>
+</div>
+
+</body>
+</html>

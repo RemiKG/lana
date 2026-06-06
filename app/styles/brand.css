@@ -1,0 +1,58 @@
+/* Lana — brand tokens + typefaces. Single source of truth for every screen.
+   Ported verbatim from the design package (_tooling/brand.css). Do not drift these. */
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(../fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(../fonts/poppins-500.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(../fonts/poppins-600.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(../fonts/poppins-700.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url(../fonts/poppins-800.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(../fonts/nunito-400.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(../fonts/nunito-600.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(../fonts/nunito-700.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(../fonts/nunito-800.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(../fonts/nunito-900.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:400;font-display:swap;src:url(../fonts/fredoka-400.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(../fonts/fredoka-500.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(../fonts/fredoka-600.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(../fonts/fredoka-700.woff2) format('woff2')}
+
+:root{
+  /* Warm neutral base — never pure white for surfaces */
+  --cream:#F5F0EB;        /* page base */
+  --cream-deep:#ECE4D8;   /* wells / inset panels */
+  --card:#FFFFFF;         /* floating cards */
+  --line:#EBE3D8;         /* hairline dividers on cream */
+
+  /* The ONE accent — marigold (golden wool + cempasúchil) */
+  --gold:#F2B705;
+  --gold-deep:#D99E04;    /* pressed / text-on-light */
+  --gold-tint:#FBE7BD;    /* soft fill */
+  --gold-wash:#FDF6E3;    /* faint background wash */
+
+  /* Ink — warm near-black, never cold navy */
+  --ink:#23291F;
+  --ink-2:#5E6356;        /* secondary */
+  --ink-3:#8C9082;        /* tertiary / placeholder */
+
+  /* Semantic helper — sky, reserved ONLY for "dólares digitales" */
+  --sky:#A9D6E5;
+  --sky-deep:#3E8FAE;     /* legible sky text/icon */
+  --sky-wash:#EAF5FA;
+
+  /* WhatsApp-native (chat mockups only) */
+  --wa-bg:#EFEAE2;
+  --wa-head:#FFFFFF;
+  --wa-sent:#D9FDD3;
+  --wa-recv:#FFFFFF;
+  --wa-green:#25D366;
+  --wa-tick:#53BDEB;
+  --wa-meta:#667781;
+
+  --r-lg:28px; --r-md:20px; --r-sm:14px; --r-pill:999px;
+  --shadow:0 14px 34px rgba(35,41,31,.10);
+  --shadow-sm:0 6px 16px rgba(35,41,31,.08);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink)}
+.font-display{font-family:Fredoka,Poppins,sans-serif}

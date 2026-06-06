@@ -1,0 +1,15 @@
+{
+  "name": "lana-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lana — Tu dinero, en un mensaje. A WhatsApp-native money companion for LATAM (ETH Mexico 2026). Mobile-first web/PWA.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "shots": "node tools/shots.js"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}

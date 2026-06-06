@@ -1,0 +1,17 @@
+# dependencies (the app is zero-dependency at runtime; puppeteer-core is dev-only)
+node_modules/
+
+# logs / OS / editor junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# deploy
+.vercel
+
+# internal build/QA artifacts — not part of the shippable product
+tools/
+implementor constraints human

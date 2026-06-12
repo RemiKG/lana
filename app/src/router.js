@@ -45,8 +45,10 @@ function onHashChange() {
   if (name && current && name !== current.name) go(name, { push: true, fromHash: true });
 }
 
+let pending = null; // nav requested mid-transition — queued, never dropped
 async function go(name, opts = {}) {
-  if (!builders[name] || navigating) return;
+  if (!builders[name]) return;
+  if (navigating) { pending = [name, opts]; return; }
   if (current && current.name === name) return;
   navigating = true;
   closeSheet(); // never let a bottom sheet linger across a page change
@@ -71,6 +73,7 @@ async function go(name, opts = {}) {
   // surface a scroll reset for fresh pages
   const sc = el.querySelector('.page-scroll, .wa-body, .wrap, .app');
   if (sc) sc.scrollTop = name === 'rosa' || name === 'carmen' ? sc.scrollHeight : 0;
+  if (pending) { const [n, o] = pending; pending = null; go(n, o); }
 }
 
 function back() {

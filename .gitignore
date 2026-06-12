@@ -13,5 +13,8 @@ Thumbs.db
 .vercel
 
 # internal build/QA artifacts — not part of the shippable product
-tools/
+# (the live test harnesses ARE shipped: pressure-test.js, offline-test.js)
+tools/*
+!tools/pressure-test.js
+!tools/offline-test.js
 implementor constraints human

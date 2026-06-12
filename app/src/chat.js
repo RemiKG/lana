@@ -88,6 +88,19 @@ export function createChat({ title, onSend, onBack }) {
     return inMsg(html, { time, extra });
   }
 
+  // open-ended typing indicator (for real AI calls) — returns a stop() fn
+  function typingStart() {
+    status.textContent = L().common.typing;
+    status.classList.add('typing');
+    const el = node(`<div class="msg in"><div class="bubble"><div class="typing-dots"><i></i><i></i><i></i></div></div></div>`);
+    body.appendChild(el); scrollEnd();
+    return () => {
+      el.remove();
+      status.textContent = L().common.online;
+      status.classList.remove('typing');
+    };
+  }
+
   // attached reply-button card (<=3). items: [{label, tap, postLabel?}]
   function buttons(items, { full = true, outTime = '9:39' } = {}) {
     const card = node(`<div class="ibtns${full ? ' full' : ''}"></div>`);
@@ -135,7 +148,7 @@ export function createChat({ title, onSend, onBack }) {
 
   return {
     page, body, input,
-    enc, dayChip, timehop, out, inMsg, typing, say,
+    enc, dayChip, timehop, out, inMsg, typing, typingStart, say,
     buttons, suggest, clearSuggest, sticker, demoCta, scrollEnd, setComposer,
   };
 }

@@ -4,6 +4,7 @@
 import { rich } from '../dom.js';
 import { L } from '../i18n.js';
 import { createChat } from '../chat.js';
+import { think } from '../brain.js';
 
 function parseAmount(text) {
   const m = text.replace(/(\d)[\s,](\d{3}\b)/g, '$1$2').match(/(\d{2,7})(?:\.\d+)?/);
@@ -61,16 +62,29 @@ export function buildRosa(nav) {
     }, 500);
   }
 
-  function handleType(text) {
+  async function handleType(text) {
     chat.out(rich(text), { time: '9:38' });
     const amount = parseAmount(text);
-    if (awaitingChange) {
-      if (amount) { confirmCard(amount); awaitingChange = false; }
-      else chat.say(rich(L().rosa.noAmount), { time: '9:38', ms: 600 });
-      return;
+    // Deterministic fast-path: a clear numeric amount never waits on the network.
+    if (awaitingChange && amount) { confirmCard(amount); awaitingChange = false; return; }
+    if (!awaitingChange && amount) { doSend2(amount); return; }
+
+    // Everything else goes to the real AI (Gemini via lana-brain), with the
+    // original canned lines as a hard fallback if it errors or times out.
+    const stop = chat.typingStart();
+    const ai = await think('rosa', text, {
+      role: 'sender', recipient: 'Doña Carmen (her mom)', fee_mxn: 9, arrival_seconds: 9,
+    });
+    stop();
+    if (ai) {
+      if (ai.intent === 'send' && ai.amount) { awaitingChange = false; doSend2(Math.round(ai.amount)); return; }
+      if (ai.reply) {
+        if (ai.intent === 'ask_amount') awaitingChange = true;
+        chat.inMsg(rich(ai.reply), { time: '9:38' });
+        return;
+      }
     }
-    if (amount) { doSend2(amount); return; }
-    if (/manda|mand|env[íi]a|send|mam[áa]|dinero|pesos/i.test(text)) {
+    if (awaitingChange || /manda|mand|env[íi]a|send|mam[áa]|dinero|pesos/i.test(text)) {
       chat.say(rich(L().rosa.noAmount), { time: '9:38', ms: 650 });
     } else {
       chat.say(rich(L().rosa.fallback), { time: '9:38', ms: 700 });

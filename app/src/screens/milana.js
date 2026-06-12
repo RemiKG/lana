@@ -77,6 +77,7 @@ export function buildMiLana(nav) {
     const hasDollars = a.usd > 0;
     app.innerHTML = `
       <div class="top">
+        <span class="chev backchev" data-back style="font-size:30px;color:#23291F;cursor:pointer;padding:0 10px 0 0;line-height:1">‹</span>
         <div class="av"><img src="${AV}" alt="Lana"></div>
         <div class="ttl">${b.title}<small>${b.hi(get().callName)}</small></div>
         <div class="gear" data-go="ajustes">${gear}</div>
@@ -117,6 +118,11 @@ export function buildMiLana(nav) {
   function wire() {
     app.querySelectorAll('[data-go]').forEach(el =>
       el.addEventListener('click', () => nav.go(el.dataset.go)));
+    const bk = app.querySelector('[data-back]');
+    if (bk) bk.addEventListener('click', () => nav.back());
+    const see = app.querySelector('.see');
+    if (see) see.addEventListener('click', () =>
+      nav.toast(langCode() === 'en' ? 'That is all of them (demo) 🐑' : 'Esos son todos (demo) 🐑'));
     const sv = app.querySelector('[data-act="save"]');
     const wd = app.querySelector('[data-act="withdraw"]');
     if (sv) sv.addEventListener('click', openSave);

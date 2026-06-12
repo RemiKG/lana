@@ -5,6 +5,7 @@
 import { rich } from '../dom.js';
 import { L } from '../i18n.js';
 import { createChat } from '../chat.js';
+import { think } from '../brain.js';
 import { applyChoice, applyTimeHop, dollarsValueMxn, get } from '../store.js';
 
 const OXXO_CODE = '1234 5678 9012 34';
@@ -39,9 +40,12 @@ export function buildCarmen(nav) {
     offer();
   }
 
+  let offerCard = null;
   async function offer() {
+    // never stack duplicate button cards: skip only while one is still on screen
+    if (phase === 'done' || (offerCard && offerCard.isConnected)) return;
     await chat.say(rich(L().carmen.offer), { time: '10:03', ms: 700 });
-    chat.buttons([
+    offerCard = chat.buttons([
       { label: L().carmen.bHalf, tap: () => finishHalf() },
       { label: L().carmen.bAllPesos, tap: () => finishAllPesos() },
       { label: L().carmen.bAllDollars, tap: () => finishAllDollars() },
@@ -112,9 +116,23 @@ export function buildCarmen(nav) {
     setTimeout(() => chat.demoCta(L().carmen.openMiLana, () => nav.go('mi-lana'), { sky: true }), 450);
   }
 
-  function handleType(text) {
+  async function handleType(text) {
     chat.out(rich(text), { time: '10:03' });
     if (/d[oó]lar|dollar|qu[eé]\s+son/i.test(text) && phase !== 'done') { explainThenOffer(); return; }
+
+    // Real AI for free questions; canned fallback if it errors or times out.
+    const stop = chat.typingStart();
+    const a = get().account;
+    const ai = await think('carmen', text, {
+      role: 'recipient', received_mxn: 2000, from: 'her daughter Rosa',
+      saved_in_dollars_mxn: a.savedMxn, oxxo_cash_mxn: a.oxxoMxn, phase,
+    });
+    stop();
+    if (ai && ai.reply) {
+      chat.inMsg(rich(ai.reply), { time: '10:03' });
+      if (ai.intent === 'explain_dd' && phase !== 'done') { phase = 'explained'; offer(); }
+      return;
+    }
     chat.say(rich(L().carmen.fallback), { time: '10:03', ms: 700 });
   }
 

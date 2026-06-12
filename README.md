@@ -73,6 +73,10 @@ A **dependency-free, framework-free single-page app** built with native ES modul
         └── screens/          # home · chatRosa · chatCarmen · milana · transparency · settings · comprobante
 ```
 
+### The AI brain (live)
+
+The chat is genuinely AI-powered: free-typed messages go to **`brain/`** — a tiny FastAPI service on Google Cloud Run that asks **Gemini (Vertex AI)** to answer as Lana, returning structured JSON (`{reply, intent, amount}`). Clear numeric amounts take a deterministic local fast-path (instant, no network), and **any AI error or timeout falls back to scripted replies in under a second** — so the demo keeps working even fully offline. Test it yourself: `node tools/pressure-test.js` (full click-through) and `node tools/offline-test.js` (AI blocked).
+
 ### The moving parts
 
 - **Shared store (`store.js`).** A single `localStorage`-persisted state object is the spine that makes it feel like *one product*: Carmen's split choice in chat sets her balance; the My Lana hero, gain chip and movements derive from it; settings toggles stick; the inflation "aha" flips one flag and the FX math (`1 USD = 20.00 → 20.80 MXN`) does the rest.
